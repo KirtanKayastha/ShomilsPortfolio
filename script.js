@@ -2,14 +2,16 @@ import { buildInquiry, localDate, CONTACT_EMAIL } from './site-utils.js';
 import { initPageChrome } from './page-chrome.js';
 import { initViewingRoom } from './viewing-room.js';
 import { initZoomGallery } from './zoom-gallery.js';
-import { photos } from './portfolio-data.js';
+import { photos, collections } from './portfolio-data.js';
 import { initHeroHighlights } from './hero-highlights.js';
+import { initFilms } from './films.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 initPageChrome();
 initViewingRoom();
 initHeroHighlights();
+initFilms();
 
 // No content is hidden until the observer is successfully connected.
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
@@ -48,6 +50,11 @@ filters.forEach((button) => button.addEventListener('click', () => {
     card.classList.add('is-visible');
   });
   const activeCards = cards.filter((card) => !card.hidden);
+  const collection = collections.find((item) => item.slug === filter);
+  document.querySelector('[data-filter-description]').textContent = collection?.focus || 'Big promises. Old-world places. The little in-between. Find your kind of feeling.';
+  const collectionLink = document.querySelector('[data-filter-link]');
+  collectionLink.href = collection ? `${collection.slug}.html` : 'collections.html';
+  collectionLink.textContent = collection ? `Explore ${collection.name} ↗` : 'All five collections ↗';
   galleryStatus.textContent = `Showing ${activeCards.length} ${filter === 'all' ? '' : `${button.textContent.trim().toLowerCase()} `}photograph${activeCards.length === 1 ? '' : 's'}.`;
 }));
 document.querySelector('.filters').hidden = false;

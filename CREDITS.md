@@ -1,6 +1,6 @@
-# Photography & font credits
+# Photography, film, music & font credits
 
-All photographs currently displayed on the website were supplied by **WEDDINGGAMA** in `LocalGallery/`. The original JPEG files are untouched. Optimized WebP copies and thumbnails are in `assets/portfolio/`; EXIF/GPS metadata is omitted from those copies. The collections are thematic selections, with no invented client names, dates, locations, or wedding accounts.
+All portfolio photographs were supplied by **WEDDINGGAMA** in `LocalGallery/`. The original JPEG files are untouched. The 19 selected photographs have optimized WebP copies and thumbnails in `assets/portfolio/`; EXIF/GPS metadata is omitted from those copies. The collections are thematic selections, with no invented client names, dates, locations, or wedding accounts. The separate, clearly labeled sample-film section uses licensed footage and music, as documented below; its posters are frames extracted from those sample edits.
 
 ## Supplied photographs
 
@@ -20,8 +20,34 @@ All photographs currently displayed on the website were supplied by **WEDDINGGAM
 | joy-in-color.webp | c47e73e2-736d-4923-9393-0e4337a12e8a.jpg |
 | red-veil.webp | d21184a1-3024-4f7f-8717-90466913d305.jpg |
 | forehead-kiss.webp | d27a6cc4-103c-4426-a5ca-fa5dc4f5086d.jpg |
+| temple-embrace.webp | 027521eb-c84f-4aba-98d1-d6268c1a1c9c.jpg |
+| stone-stairway.webp (mobile opening) | 2bb6272a-bef7-4e73-a8e9-7dc2957b9090.jpg |
+| under-the-veil.webp | 3e52585c-f2ff-42e3-971b-c3201c316aeb.jpg |
+| carved-colonnade.webp | 3eaff32e-9ce2-4aaa-b8c9-eb039898efe3.jpg |
+| courtyard-smile.webp | 9636ea41-652b-4a10-a8de-88026ddb32a2.jpg |
 
 `d21184a1-3024-4f7f-8717-90466913d305 (1).jpg` is an exact duplicate of the red-veil source. It is not shown twice; both source files remain in place. The `-small.webp` files are resized versions of the same supplied images. To regenerate, see `scripts/prepare-images.py` and `scripts/image-sources.json`.
+
+The visually similar `2e4314d9-0deb-45de-b7da-f03390c7cb1d.jpg` is not included in the edit; the specifically requested `2bb6272a-…` photograph is used instead. Both originals are preserved.
+
+## Sample films & music
+
+These are **licensed inspiration samples, not films shot by WEDDINGGAMA or representations of its client work**. They show generic romantic settings, not claimed destinations or commissions. No endorsement by the footage creators, musicians, or people pictured is implied.
+
+| Local sample edit in `assets/films/` | Footage source / creator | Music excerpt |
+| --- | --- | --- |
+| golden-hour.mp4 | [Lovers holding each other on a romantic sunset, #4664](https://mixkit.co/free-stock-video/lovers-holding-each-other-on-a-romantic-sunset-4664/) — Highway Videography / Mixkit | There is Romance |
+| where-the-tide-takes-us.mp4 | [Couple walking along a beach at sunset, #44474](https://mixkit.co/free-stock-video/couple-walking-along-a-beach-at-sunset-44474/) — Ruben Velasco / Mixkit | Heartwarming |
+| somewhere-with-you.mp4 | [Couple looking at a landscape in nature, #43161](https://mixkit.co/free-stock-video/couple-looking-at-a-landscape-in-nature-43161/) — Mixkit | There is Romance |
+
+Footage: **[Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)**, with [license text](https://mixkit.co/license/modal/videoFree/) and [User Terms](https://mixkit.co/terms/). Each source page identifies its footage as Free, not Restricted. Used in edited audiovisual samples, not offered as a stock-footage library. Edits include resizing, timing/speed adjustments, color treatment, fades, sample labeling and synchronized music. Posters are derived from these same edits. No source watermark was removed.
+
+Music attribution (also displayed beside each film and inside the player):
+
+- **“There is Romance” — Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100044)). Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/.
+- **“Heartwarming” — Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100207)). Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/.
+
+Only short excerpts are included, trimmed, faded, volume-adjusted and synchronized to picture. The complete CC BY 4.0 license is preserved at `assets/films/CC-BY-4.0.txt`. Source URLs and edit settings are in `scripts/film-sources.json`; `scripts/prepare-films.py` can recreate the included files. These licenses do not cover other songs. Keep the visible attribution and sample disclosure until the clips are replaced with your own cleared work.
 
 ## Legacy sample assets — not displayed
 

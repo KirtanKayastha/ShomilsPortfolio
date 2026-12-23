@@ -75,7 +75,13 @@ with sync_playwright() as playwright:
     page.screenshot(path=str(OUTPUT / 'lightbox.png'))
     page.get_by_role('button', name='Close photograph').click()
     page.get_by_role('button', name='All moments').click()
-    expect(page.locator('.story-card:visible')).to_have_count(6)
+    expect(page.locator('.story-card:visible')).to_have_count(9)
+    for category, count, description in [('Heritage', 2, 'Tradition'), ('Quiet moments', 2, 'embraces'), ('Celebrations', 1, 'laughter')]:
+        page.get_by_role('button', name=category, exact=True).click()
+        expect(page.locator('.story-card:visible')).to_have_count(count)
+        expect(page.locator('[data-filter-description]')).to_contain_text(description)
+        expect(page.locator('[data-filter-link]')).to_contain_text(category)
+    page.get_by_role('button', name='All moments').click()
 
     # Native validation must prevent an empty form from even opening a draft.
     assert not page.locator('.inquiry-form').evaluate('(form) => form.checkValidity()')
@@ -111,7 +117,8 @@ with sync_playwright() as playwright:
         layouts.append(metrics)
         if width == 390:
             page.screenshot(path=str(OUTPUT / 'mobile.png'))
-            assert page.locator('.hero-slide.is-active img').evaluate('(image) => image.currentSrc.endsWith("/portfolio/hand-in-hand.webp")'), 'Use the portrait-oriented mobile hero, not a clipped landscape'
+            page.locator('.hero-slide.is-active img').evaluate('(image) => image.decode()')
+            assert page.locator('.hero-slide.is-active img').evaluate('(image) => image.currentSrc.endsWith("/portfolio/stone-stairway.webp")'), 'Use the requested portrait-oriented mobile photograph'
             page.get_by_role('button', name='Open navigation').click()
             expect(page.locator('#mobile-menu')).to_be_visible()
             expect(page.locator('.menu-toggle')).to_have_attribute('aria-expanded', 'true')
@@ -138,7 +145,7 @@ with sync_playwright() as playwright:
     plain = no_js.new_page()
     plain.goto(URL)
     expect(plain.locator('#stories h2')).to_have_css('opacity', '1')
-    expect(plain.locator('.story-card')).to_have_count(6)
+    expect(plain.locator('.story-card')).to_have_count(9)
     expect(plain.locator('.filters')).not_to_be_visible()
     expect(plain.locator('.hero-controls')).not_to_be_visible()
     expect(plain.locator('.hero-slide.is-active img')).to_be_visible()

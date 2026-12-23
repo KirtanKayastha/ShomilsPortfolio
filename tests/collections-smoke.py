@@ -10,7 +10,7 @@ URL = os.environ.get('TEST_URL', 'http://localhost:3000')
 OUTPUT = Path(os.environ.get('LOCALAPPDATA', '.')) / 'Temp' / 'opencode' / 'weddinggama-qa'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 SLUGS = ['weddings', 'rituals', 'portraits', 'celebrations', 'details']
-COUNTS = [6, 5, 4, 3, 4]
+COUNTS = [8, 5, 5, 3, 5]
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)
@@ -159,8 +159,8 @@ with sync_playwright() as pw:
     expect(nojs.locator('.room-cover')).to_have_count(5)
     expect(nojs.locator('[data-room-mode="carousel"]')).not_to_be_visible()
     nojs.goto(f'{URL}/weddings.html')
-    expect(nojs.locator('[data-photo]')).to_have_count(6)
-    expect(nojs.locator('[data-photo]').first).to_have_attribute('href','assets/portfolio/hand-in-hand.webp')
+    expect(nojs.locator('[data-photo]')).to_have_count(8)
+    expect(nojs.locator('[data-photo]').first).to_have_attribute('href','assets/portfolio/stone-stairway.webp')
     expect(nojs.locator('[data-layout-controls]')).not_to_be_visible()
     fallback.close()
 

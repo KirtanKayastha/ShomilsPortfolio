@@ -73,6 +73,10 @@
 .archive-caption h2 { font-size: 38px; letter-spacing: -1px; }
 .archive-caption p { font: italic 23px var(--serif); color: var(--muted); margin: 7px 0 0; }
 .archive-caption > span { font-size: 7px; color: var(--muted); padding-bottom: 6px; flex-shrink: 0; }
+.archive-focus { border-top: 1px solid var(--line); margin: 18px 0 0; padding-top: 14px; font: 19px/1.4 var(--serif); color: var(--muted); }
+.archive-categories { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-top: 30px; }
+.archive-categories a { font: 20px var(--serif); border-bottom: 1px solid var(--line); padding-block: 9px; }
+.archive-categories a:hover { border-color: var(--ink); }
 .archive-note { display: flex; align-items: center; justify-content: space-between; gap: 30px; border-block: 1px solid var(--line); padding-block: 25px; }
 .archive-note > p { font-size: 10px; line-height: 1.8; color: var(--muted); margin: 0; max-width: 480px; }
 .archive-note a { font-size: 9px; flex-shrink: 0; }

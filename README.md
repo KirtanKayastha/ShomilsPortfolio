@@ -23,7 +23,9 @@ Run `python tests/collections-smoke.py` for the 3D room, real pointer dragging, 
 - Responsive navigation with native accessible modal dialogs.
 - A dark **3D viewing room**: drag/swipe coverflow, chapter buttons, previous/next controls, keyboard navigation, and a flat collection-index alternative.
 - A collection archive and five real HTML collection pages: weddings, heritage, portraits, celebrations, and quiet moments.
-- All **14 unique photographs supplied in `LocalGallery/`**, curated into thematic edits. Responsive hero art direction uses portrait photographs on phones and wider frames on desktop.
+- **19 supplied photographs**, curated into thematic edits. The mobile opening uses the specifically requested `2bb6272a-…` photograph; desktop retains its wider composition.
+- A **film notebook** with three locally hosted, explicitly labeled inspiration samples, romantic footage, and two licensed piano soundtracks. A keyboard-accessible cinema dialog uses native video controls, starts muted, and unloads media when closed. No video downloads until a film is chosen. Music credits, captions, visual descriptions and direct-file fallbacks are included.
+- All five categories are available as homepage filters, with distinct explanations and links to their collections. Heritage emphasizes tradition and architecture; Quiet Moments focuses on intimate embraces and the in-between.
 - An **editorial / contact-sheet** layout switch on every collection page, sticky gallery controls, a reading-progress indicator, and next-collection navigation.
 - Photo-category filtering and PhotoSwipe full-screen galleries with pinch/double-click zoom, arrow keys, swipe navigation, and Escape to close.
 - Founder introduction, process, and keyboard-accessible FAQ.
@@ -40,9 +42,9 @@ Run `python tests/collections-smoke.py` for the 3D room, real pointer dragging, 
 
 ## Before publishing
 
-1. Review the final selection and confirm publication permissions for everyone pictured. All displayed photographs now come from the supplied **`LocalGallery/`** folder; no stock photographs are rendered. Originals remain untouched. See [CREDITS.md](CREDITS.md) for the source mapping.
+1. Review the final selection and confirm publication permissions for everyone pictured. Portfolio photographs come from the supplied **`LocalGallery/`** folder; the separately disclosed sample films and their posters use licensed stock footage. Originals remain untouched. See [CREDITS.md](CREDITS.md) for provenance and music attribution.
 2. Review the draft brand copy and service approach. No client testimonials, years in business, pricing, or locations have been invented.
-3. Curate image dimensions, focal points, captions, collection order, and the homepage selection in **`portfolio-data.js`**, then run **`npm run build`**. This regenerates the homepage gallery and viewing room, `collections.html`, and the five collection pages. Do not manually edit the marked generated regions in `index.html`. Update the homepage’s hero slides, responsive preloads, and introductory photographs outside those markers directly. The manual hero controller is in `hero-highlights.js`.
+3. Curate image dimensions, focal points, captions, collection order, and the homepage selection in **`portfolio-data.js`**, then run **`npm run build`**. This regenerates the homepage gallery, filters, viewing room, film cards, `collections.html`, and the five collection pages. Film copy and sources live in **`scripts/film-sources.json`**. Do not manually edit the marked generated regions in `index.html`. Update the homepage’s hero slides, responsive preloads, and introductory photographs outside those markers directly. The manual hero controller is in `hero-highlights.js`.
 4. The form opens the visitor’s configured email application. To receive submissions directly on the site, connect a real form service or backend; never put an email-service secret in frontend code.
 5. Add your final site URL and absolute social-preview image URL to the metadata when your domain is known.
 
@@ -51,6 +53,12 @@ Run `python tests/collections-smoke.py` for the 3D room, real pointer dragging, 
 The deployed images are local WebP files in **`assets/portfolio/`**. To regenerate them from the supplied originals, run `python scripts/prepare-images.py` with Python and Pillow installed. This maintenance step is optional; the prepared files are already included. It produces full images up to 2400px and thumbnails up to 720 × 900px, normalizes orientation and color profiles, and omits EXIF/GPS metadata. Source filenames are mapped in `scripts/image-sources.json`.
 
 The two `d21184a1-…` JPEGs are identical; only one web copy is used, and both originals are preserved. The older sample images in the root of `assets/` are unused; their provenance is retained in `CREDITS.md`.
+
+## Replacing the sample films
+
+The samples are ready-to-serve H.264/AAC MP4s in `assets/films/` (about 6.1 MiB total), with WebP posters and English music-caption files. No API keys, remote embeds or video service are required. To recreate them, install Python packages `requests`, `Pillow` and `imageio-ffmpeg`, then run `python scripts/prepare-films.py --cache <a-local-cache-directory>`. This is optional maintenance, not a Render build step; the script currently uses the Windows Arial font path for its sample label.
+
+When real films are available, replace the source data, prepared MP4s, posters, captions, descriptions and sample disclosure together, retaining required credits for any music still used. Do not label sample footage as your own client work. `python tests/films-smoke.py` checks actual playback, muting, seeking, closing, mobile layouts and fallbacks.
 
 ## Deploy
 

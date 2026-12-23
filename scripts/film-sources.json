@@ -1,0 +1,66 @@
+{
+  "music": {
+    "romance": {
+      "title": "There is Romance",
+      "artist": "Kevin MacLeod",
+      "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100044",
+      "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/There%20is%20Romance.mp3",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "heartwarming": {
+      "title": "Heartwarming",
+      "artist": "Kevin MacLeod",
+      "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100207",
+      "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "films": [
+    {
+      "id": "golden-hour",
+      "title": "Golden hour.",
+      "setting": "Under an open sky",
+      "description": "The last light. A little closer. Nowhere else to be.",
+      "visualDescription": "A couple holds each other in silhouette against a glowing orange sunset. They lean in for a kiss as clouds drift across the sky. Soft instrumental piano; no speech.",
+      "source": "https://mixkit.co/free-stock-video/lovers-holding-each-other-on-a-romantic-sunset-4664/",
+      "download": "https://assets.mixkit.co/videos/4664/4664-720.mp4",
+      "artist": "Highway Videography / Mixkit",
+      "license": "https://mixkit.co/license/#videoFree",
+      "music": "romance",
+      "musicStart": 30,
+      "speed": 0.5,
+      "duration": 18
+    },
+    {
+      "id": "where-the-tide-takes-us",
+      "posterTime": 11,
+      "title": "Where the tide takes us.",
+      "setting": "By the sea",
+      "description": "Barefoot evenings and a whole horizon to ourselves.",
+      "visualDescription": "A couple walks along a peaceful beach at sunset. Small waves wash over the shore, with mountains on the horizon. Bright instrumental piano; no speech.",
+      "source": "https://mixkit.co/free-stock-video/couple-walking-along-a-beach-at-sunset-44474/",
+      "download": "https://assets.mixkit.co/videos/44474/44474-720.mp4",
+      "artist": "Ruben Velasco / Mixkit",
+      "license": "https://mixkit.co/license/#videoFree",
+      "music": "heartwarming",
+      "musicStart": 24,
+      "speed": 1,
+      "duration": 17
+    },
+    {
+      "id": "somewhere-with-you",
+      "title": "Somewhere with you.",
+      "setting": "Above the everyday",
+      "description": "A mountain morning. One view. Our favorite person.",
+      "visualDescription": "A couple embraces with their backs to the camera, looking out over a forested mountain landscape in the morning light. Gentle instrumental piano; no speech.",
+      "source": "https://mixkit.co/free-stock-video/couple-looking-at-a-landscape-in-nature-43161/",
+      "download": "https://assets.mixkit.co/videos/43161/43161-720.mp4",
+      "artist": "Mixkit",
+      "license": "https://mixkit.co/license/#videoFree",
+      "music": "romance",
+      "musicStart": 74,
+      "speed": 0.5,
+      "duration": 14
+    }
+  ]
+}

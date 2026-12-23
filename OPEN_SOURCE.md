@@ -36,4 +36,5 @@ The visual direction takes inspiration from [House On The Clouds](https://www.ho
 - A manually controlled, full-screen photo hero replaces the floating-print composition. No placeholder film player or unsupported filmmaking claims.
 - Browse three ways: **3D carousel**, **collection index**, then **editorial/contact-sheet** layouts within a real linked page.
 - No auto-rotation or mandatory motion; vertical scrolling remains normal. Reduced-motion users receive a flat, instant-switching carousel.
-- All displayed photography comes from the 14 unique images supplied in `LocalGallery/`, with optimized local copies and no stock photographs rendered. Collections are thematic edits, not invented named wedding reports. Both copies of the one duplicate original are preserved.
+- The photographic portfolio uses 19 selected images supplied in `LocalGallery/`. Collections are thematic edits, not invented named wedding reports. Every original is preserved.
+- The separate film notebook contains three explicitly labeled licensed stock-footage inspiration samples, not client films. Native HTML video is used without external embeds, trackers, autoplay or automatic audio. Film posters derive from the licensed clips. Kevin MacLeod's two piano tracks use CC BY 4.0 with visible credits, a retained license and source records in `CREDITS.md` and `scripts/film-sources.json`.
