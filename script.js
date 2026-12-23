@@ -4,14 +4,14 @@ import { initViewingRoom } from './viewing-room.js';
 import { initZoomGallery } from './zoom-gallery.js';
 import { photos, collections } from './portfolio-data.js';
 import { initHeroHighlights } from './hero-highlights.js';
-import { initFilms } from './films.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 initPageChrome();
 initViewingRoom();
 initHeroHighlights();
-initFilms();
+// The optional film notebook is excluded from the build while disabled.
+if (document.querySelector('#films')) import('./films.js').then(({ initFilms }) => initFilms());
 
 // No content is hidden until the observer is successfully connected.
 if ('IntersectionObserver' in window && !reducedMotion.matches) {

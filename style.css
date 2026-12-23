@@ -328,7 +328,8 @@ dialog::backdrop { background: #252b23e8; backdrop-filter: blur(8px); }
   .hero { min-height: 640px; max-height: 1000px; }
   .hero-slide img { object-position: 50% 50%; }
   .hero-slide:first-child img { object-position: 50% 48%; }
-  .hero-slide:nth-child(2) img { object-position: 32% 50%; }
+  .hero-slide:nth-child(2) img { object-position: 50% 72%; }
+  .hero-slide:nth-child(3) img { object-position: 60% 58%; }
   .hero-copy { top: clamp(140px, 18svh, 165px); bottom: auto; }
   .hero-shade { background: linear-gradient(180deg,#10201db3 0%,#14201e94 40%,#0c171c0a 60%,#071818a6 100%); }
   .hero-copy .eyebrow { font-size: 7px; letter-spacing: 1.5px; margin-bottom: 23px; }

@@ -6,6 +6,7 @@ Screenshots are written to the approved OpenCode temporary directory.
 
 import json
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -119,6 +120,16 @@ with sync_playwright() as playwright:
             page.screenshot(path=str(OUTPUT / 'mobile.png'))
             page.locator('.hero-slide.is-active img').evaluate('(image) => image.decode()')
             assert page.locator('.hero-slide.is-active img').evaluate('(image) => image.currentSrc.endsWith("/portfolio/stone-stairway.webp")'), 'Use the requested portrait-oriented mobile photograph'
+            for number, photo, alt in [(2, 'joy-in-color', 'flower petals'), (3, 'red-veil', 'red veil')]:
+                page.get_by_role('button', name='Next highlight', exact=True).click()
+                expect(page.locator('[data-hero-count]')).to_have_text(f'0{number} / 03')
+                image = page.locator('.hero-slide.is-active img')
+                assert image.evaluate('(image) => image.currentSrc').endswith(f'/portfolio/{photo}.webp')
+                expect(image).to_have_attribute('alt', re.compile(alt))
+                expect(page.locator('.hero-slide.is-active')).to_have_css('opacity', '1')
+                page.screenshot(path=str(OUTPUT / f'mobile-highlight-{number}.png'))
+            page.keyboard.press('Home')
+            expect(page.locator('[data-hero-count]')).to_have_text('01 / 03')
             page.get_by_role('button', name='Open navigation').click()
             expect(page.locator('#mobile-menu')).to_be_visible()
             expect(page.locator('.menu-toggle')).to_have_attribute('aria-expanded', 'true')

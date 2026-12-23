@@ -1,6 +1,7 @@
 """Optional real-media checks: start npm run dev, then run this with Playwright."""
 import json
 import os
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -17,8 +18,36 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda response: failures.append(response.url) if response.status >= 400 else None)
     page.on('request', lambda request: media_requests.append(request.url) if request.url.endswith(('.mp4', '.vtt')) else None)
+    film_resources = []
+    page.on('request', lambda request: film_resources.append(request.url) if '/assets/films/' in request.url or request.url.endswith(('/films.css', '/films.js')) else None)
     page.goto(URL)
     page.evaluate('document.fonts.ready')
+    if DATA.get('enabled') is not True:
+        # Disabled means absent from HTML, navigation, accessibility and network,
+        # not merely hidden by a CSS rule that could flash or fail without JS.
+        for route in ['', 'collections.html', 'weddings.html', 'rituals.html', 'portraits.html', 'celebrations.html', 'details.html']:
+            page.goto(f'{URL}/{route}')
+            expect(page.locator('#films, #film-dialog, [data-film], video, audio, a[href$="#films"]')).to_have_count(0)
+            assert 'SAMPLE FILM' not in page.locator('body').inner_text()
+            if not route:
+                expect(page.get_by_role('link', name='Come say hello')).to_have_attribute('href', 'https://www.instagram.com/weddinggamma.np/')
+        for width in [320, 390, 600, 768, 1440]:
+            page.set_viewport_size({'width': width, 'height': 844})
+            page.goto(URL)
+            if width <= 600:
+                page.get_by_role('button', name='Open navigation').click()
+                expect(page.locator('#mobile-menu a[href$="#films"]')).to_have_count(0)
+                page.keyboard.press('Escape')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        plain = browser.new_page(java_script_enabled=False)
+        plain.goto(URL)
+        expect(plain.locator('#films, #film-dialog, [data-film], video, a[href$="#films"]')).to_have_count(0)
+        assert not film_resources, film_resources
+        assert not errors, errors
+        assert not failures, failures
+        print(json.dumps({'result': 'PASS', 'checks': ['films absent across all 7 pages', 'no film navigation on desktop or mobile', 'no film scripts, styles, posters, video or audio requests', 'no-JS omission', 'retained files for later'], 'consoleErrors': errors}, indent=2))
+        browser.close()
+        sys.exit(0)
     page.locator('#films').scroll_into_view_if_needed()
     page.locator('#films img').evaluate_all('(images) => Promise.all(images.map(image => image.decode()))')
     expect(page.locator('[data-film]')).to_have_count(3)

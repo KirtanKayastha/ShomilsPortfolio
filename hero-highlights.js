@@ -5,6 +5,14 @@ export function initHeroHighlights() {
   const hero = document.querySelector('.hero');
   const slides = [...document.querySelectorAll('[data-hero-slide]')];
   const controls = hero?.querySelector('.hero-controls');
+  const mobile = window.matchMedia('(max-width:600px)');
+  const responsiveImages = slides.map((slide) => slide.querySelector('img')).filter((image) => image?.dataset.mobileAlt);
+  responsiveImages.forEach((image) => { image.dataset.desktopAlt = image.alt; });
+  function updateAltText() {
+    responsiveImages.forEach((image) => { image.alt = mobile.matches ? image.dataset.mobileAlt : image.dataset.desktopAlt; });
+  }
+  updateAltText();
+  mobile.addEventListener('change', updateAltText);
   if (!controls || slides.length < 2) return;
 
   const count = controls.querySelector('[data-hero-count]');

@@ -23,8 +23,8 @@ Run `python tests/collections-smoke.py` for the 3D room, real pointer dragging, 
 - Responsive navigation with native accessible modal dialogs.
 - A dark **3D viewing room**: drag/swipe coverflow, chapter buttons, previous/next controls, keyboard navigation, and a flat collection-index alternative.
 - A collection archive and five real HTML collection pages: weddings, heritage, portraits, celebrations, and quiet moments.
-- **19 supplied photographs**, curated into thematic edits. The mobile opening uses the specifically requested `2bb6272a-…` photograph; desktop retains its wider composition.
-- A **film notebook** with three locally hosted, explicitly labeled inspiration samples, romantic footage, and two licensed piano soundtracks. A keyboard-accessible cinema dialog uses native video controls, starts muted, and unloads media when closed. No video downloads until a film is chosen. Music credits, captions, visual descriptions and direct-file fallbacks are included.
+- **19 supplied photographs**, curated into thematic edits. The mobile highlights use `2bb6272a-…`, `c47e73e2-…`, then `d21184a1-…`; desktop retains its existing wider compositions.
+- An optional **film notebook**, currently **disabled**. Its section, navigation, player, styles and media are omitted from live pages; the templates and licensed sample files remain available for later.
 - All five categories are available as homepage filters, with distinct explanations and links to their collections. Heritage emphasizes tradition and architecture; Quiet Moments focuses on intimate embraces and the in-between.
 - An **editorial / contact-sheet** layout switch on every collection page, sticky gallery controls, a reading-progress indicator, and next-collection navigation.
 - Photo-category filtering and PhotoSwipe full-screen galleries with pinch/double-click zoom, arrow keys, swipe navigation, and Escape to close.
@@ -38,11 +38,11 @@ Run `python tests/collections-smoke.py` for the 3D room, real pointer dragging, 
 - Founder: **Shomil Raj Banshi**
 - Phone: **9768768184**
 - Email: **weddinggamma@gmail.com** (the supplied email has two “m”s)
-- Instagram: **[@WEDDINGGAMA.NP](https://www.instagram.com/weddinggama.np/)**
+- Instagram: **[@weddinggamma.np](https://www.instagram.com/weddinggamma.np/)**
 
 ## Before publishing
 
-1. Review the final selection and confirm publication permissions for everyone pictured. Portfolio photographs come from the supplied **`LocalGallery/`** folder; the separately disclosed sample films and their posters use licensed stock footage. Originals remain untouched. See [CREDITS.md](CREDITS.md) for provenance and music attribution.
+1. Review the final selection and confirm publication permissions for everyone pictured. All displayed photographs come from the supplied **`LocalGallery/`** folder. The optional sample-film section is disabled. Originals remain untouched. See [CREDITS.md](CREDITS.md) for provenance and retained media credits.
 2. Review the draft brand copy and service approach. No client testimonials, years in business, pricing, or locations have been invented.
 3. Curate image dimensions, focal points, captions, collection order, and the homepage selection in **`portfolio-data.js`**, then run **`npm run build`**. This regenerates the homepage gallery, filters, viewing room, film cards, `collections.html`, and the five collection pages. Film copy and sources live in **`scripts/film-sources.json`**. Do not manually edit the marked generated regions in `index.html`. Update the homepage’s hero slides, responsive preloads, and introductory photographs outside those markers directly. The manual hero controller is in `hero-highlights.js`.
 4. The form opens the visitor’s configured email application. To receive submissions directly on the site, connect a real form service or backend; never put an email-service secret in frontend code.
@@ -56,9 +56,11 @@ The two `d21184a1-…` JPEGs are identical; only one web copy is used, and both 
 
 ## Replacing the sample films
 
+**Films are currently disabled.** `"enabled": false` in `scripts/film-sources.json` causes `npm run build` to omit the entire film section, player, stylesheet and navigation from all live pages. The player script is not loaded either. Templates are preserved at `scripts/templates/film-notebook.html` and `scripts/templates/film-dialog.html`; nothing is deleted. To restore the feature later, update the content as needed, set `"enabled": true`, then run `npm run build`. No CSS edits or manual navigation changes are needed.
+
 The samples are ready-to-serve H.264/AAC MP4s in `assets/films/` (about 6.1 MiB total), with WebP posters and English music-caption files. No API keys, remote embeds or video service are required. To recreate them, install Python packages `requests`, `Pillow` and `imageio-ffmpeg`, then run `python scripts/prepare-films.py --cache <a-local-cache-directory>`. This is optional maintenance, not a Render build step; the script currently uses the Windows Arial font path for its sample label.
 
-When real films are available, replace the source data, prepared MP4s, posters, captions, descriptions and sample disclosure together, retaining required credits for any music still used. Do not label sample footage as your own client work. `python tests/films-smoke.py` checks actual playback, muting, seeking, closing, mobile layouts and fallbacks.
+When real films are available, replace the source data, prepared MP4s, posters, captions, descriptions and sample disclosure together, retaining required credits for any music still used. Do not label sample footage as your own client work. `python tests/films-smoke.py` verifies complete omission while disabled; when enabled it checks playback, muting, seeking, closing, mobile layouts and fallbacks.
 
 ## Deploy
 

@@ -55,7 +55,7 @@ test('every section anchor resolves and old placeholder branding is absent', () 
   assert.ok(html.includes('Shomil Raj Banshi'));
   assert.ok(html.includes('tel:9768768184'));
   assert.ok(html.includes(`mailto:${CONTACT_EMAIL}`));
-  assert.ok(html.includes('https://www.instagram.com/weddinggama.np/'));
+  assert.ok(html.includes('https://www.instagram.com/weddinggamma.np/'));
   assert.doesNotMatch(html, /Luma|New York|EST\. 2014|2024/);
 });
 
@@ -138,7 +138,7 @@ test('the reference is design inspiration, not a runtime or media dependency', (
   }
 });
 
-test('all 19 unique supplied photographs are curated; stock posters stay in the labeled film section', () => {
+test('all 19 unique supplied photographs are curated and all displayed photos are the supplied portfolio', () => {
   const sources = JSON.parse(readFileSync(resolve(root, 'scripts/image-sources.json'), 'utf8'));
   assert.equal(Object.keys(photos).length, 19);
   assert.deepEqual(Object.keys(sources).sort(), Object.keys(photos).sort());
@@ -152,16 +152,23 @@ test('all 19 unique supplied photographs are curated; stock posters stay in the 
     const page = readFileSync(resolve(root, file), 'utf8');
     assert.doesNotMatch(page, /sample photograph|sample imagery|moodboard|Unsplash/i);
     for (const [, imagePath] of page.matchAll(/(?:src|srcset)="(assets\/[^"]+\.webp)(?: [^"]*)?"/g)) {
-      assert.ok(imagePath.startsWith('assets/portfolio/') || (file === 'index.html' && imagePath.startsWith('assets/films/')), `${file}: unexpected photograph ${imagePath}`);
+      assert.ok(imagePath.startsWith('assets/portfolio/'), `${file}: unexpected photograph ${imagePath}`);
     }
   }
 });
 
-test('mobile cover uses the requested photograph, with a matching responsive preload', () => {
+test('all three mobile highlights use the requested photographs without changing desktop covers', () => {
   const sources = JSON.parse(readFileSync(resolve(root, 'scripts/image-sources.json'), 'utf8'));
   assert.equal(sources['stone-stairway'], '2bb6272a-bef7-4e73-a8e9-7dc2957b9090.jpg');
   assert.match(html, /rel="preload" href="assets\/portfolio\/stone-stairway.webp" as="image" media="\(max-width:600px\)"/);
   assert.match(html, /<source media="\(max-width:600px\)" srcset="assets\/portfolio\/stone-stairway.webp"/);
+  assert.equal(sources['joy-in-color'], 'c47e73e2-736d-4923-9393-0e4337a12e8a.jpg');
+  assert.equal(sources['red-veil'], 'd21184a1-3024-4f7f-8717-90466913d305.jpg');
+  const slides = [...html.matchAll(/<figure class="hero-slide[\s\S]*?<\/figure>/g)].map(([slide]) => slide);
+  for (const [index, [mobile, desktop]] of [['stone-stairway', 'carved-doorway'], ['joy-in-color', 'heritage-courtyard'], ['red-veil', 'forehead-kiss']].entries()) {
+    assert.ok(slides[index].includes(`srcset="assets/portfolio/${mobile}.webp"`));
+    assert.ok(slides[index].includes(`src="assets/portfolio/${desktop}.webp"`));
+  }
 });
 
 test('Heritage and Quiet moments have different subjects, covers and category explanations', () => {
@@ -174,21 +181,38 @@ test('Heritage and Quiet moments have different subjects, covers and category ex
   for (const collection of collections) assert.ok(html.includes(`data-filter="${collection.slug}"`));
 });
 
-test('three licensed sample films have local media, credits and deliberate playback', () => {
+test('sample films are disabled in generated pages but their implementation and licensed media are retained', () => {
   const data = JSON.parse(readFileSync(resolve(root, 'scripts/film-sources.json'), 'utf8'));
   assert.equal(data.films.length, 3);
   assert.equal(Object.keys(data.music).length, 2);
-  assert.equal([...html.matchAll(/\bdata-film /g)].length, data.films.length);
-  assert.match(html, /not WEDDINGGAMA client work/);
-  assert.match(html, /<video[^>]*controls[^>]*playsinline[^>]*preload="none"[^>]*muted/);
-  assert.doesNotMatch(html, /<video[^>]*autoplay|<audio[^>]*autoplay|<iframe/);
+  assert.equal(data.enabled, false);
+  const section = readFileSync(resolve(root, 'scripts/templates/film-notebook.html'), 'utf8');
+  const dialog = readFileSync(resolve(root, 'scripts/templates/film-dialog.html'), 'utf8');
+  assert.match(section, /not WEDDINGGAMA client work/);
+  assert.match(dialog, /<video[^>]*controls[^>]*playsinline[^>]*preload="none"[^>]*muted/);
+  for (const file of readdirSync(root).filter((file) => file.endsWith('.html'))) {
+    const page = readFileSync(resolve(root, file), 'utf8');
+    assert.doesNotMatch(page, /id="films"|id="film-dialog"|data-film\b|href="[^"]*#films"|assets\/films\/|films\.css|<video|<audio|<iframe/i, `${file}: sample films must not appear in the live site`);
+  }
   for (const film of data.films) {
     for (const extension of ['mp4', 'webp', 'vtt']) assert.ok(existsSync(resolve(root, `assets/films/${film.id}.${extension}`)));
-    assert.ok(html.includes(`href="assets/films/${film.id}.mp4"`));
-    assert.ok(html.includes(film.source));
     assert.ok(data.music[film.music].license.endsWith('/by/4.0/'));
     assert.ok(film.visualDescription.includes('no speech'));
   }
-  assert.match(html, /Kevin MacLeod/);
+  assert.ok(existsSync(resolve(root, 'films.js')));
+  assert.ok(existsSync(resolve(root, 'films.css')));
   assert.ok(existsSync(resolve(root, 'assets/films/CC-BY-4.0.txt')));
+});
+
+test('all Instagram links and structured data use the corrected account, without renaming the company', () => {
+  const instagramURL = 'https://www.instagram.com/weddinggamma.np/';
+  for (const file of readdirSync(root).filter((file) => file.endsWith('.html'))) {
+    const page = readFileSync(resolve(root, file), 'utf8');
+    const links = [...page.matchAll(/href="(https:\/\/www\.instagram\.com\/[^\"]+)"/g)];
+    assert.ok(links.length > 0, file);
+    for (const [, link] of links) assert.equal(link, instagramURL, file);
+    assert.match(page, /WEDDINGGAMA/);
+  }
+  assert.ok(html.includes(`"sameAs":["${instagramURL}"]`));
+  assert.ok(html.includes('@weddinggamma.np'));
 });

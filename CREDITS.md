@@ -1,6 +1,6 @@
 # Photography, film, music & font credits
 
-All portfolio photographs were supplied by **WEDDINGGAMA** in `LocalGallery/`. The original JPEG files are untouched. The 19 selected photographs have optimized WebP copies and thumbnails in `assets/portfolio/`; EXIF/GPS metadata is omitted from those copies. The collections are thematic selections, with no invented client names, dates, locations, or wedding accounts. The separate, clearly labeled sample-film section uses licensed footage and music, as documented below; its posters are frames extracted from those sample edits.
+All displayed photographs were supplied by **WEDDINGGAMA** in `LocalGallery/`. The original JPEG files are untouched. The 19 selected photographs have optimized WebP copies and thumbnails in `assets/portfolio/`; EXIF/GPS metadata is omitted from those copies. The collections are thematic selections, with no invented client names, dates, locations, or wedding accounts. The sample-film section is currently disabled and omitted from live pages. Its footage, music, posters and credits are preserved for possible future use.
 
 ## Supplied photographs
 
@@ -32,6 +32,8 @@ The visually similar `2e4314d9-0deb-45de-b7da-f03390c7cb1d.jpg` is not included 
 
 ## Sample films & music
 
+**Currently disabled—not displayed or loaded by the live website.** Source files and licenses are retained for future use.
+
 These are **licensed inspiration samples, not films shot by WEDDINGGAMA or representations of its client work**. They show generic romantic settings, not claimed destinations or commissions. No endorsement by the footage creators, musicians, or people pictured is implied.
 
 | Local sample edit in `assets/films/` | Footage source / creator | Music excerpt |
@@ -42,7 +44,7 @@ These are **licensed inspiration samples, not films shot by WEDDINGGAMA or repre
 
 Footage: **[Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)**, with [license text](https://mixkit.co/license/modal/videoFree/) and [User Terms](https://mixkit.co/terms/). Each source page identifies its footage as Free, not Restricted. Used in edited audiovisual samples, not offered as a stock-footage library. Edits include resizing, timing/speed adjustments, color treatment, fades, sample labeling and synchronized music. Posters are derived from these same edits. No source watermark was removed.
 
-Music attribution (also displayed beside each film and inside the player):
+Music attribution (included beside each film and inside the player when the feature is enabled):
 
 - **“There is Romance” — Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100044)). Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/.
 - **“Heartwarming” — Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100207)). Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/.
