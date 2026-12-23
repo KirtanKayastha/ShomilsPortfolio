@@ -1,0 +1,14 @@
+{
+  "name": "weddinggama-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WEDDINGGAMA — a feeling, forever. Wedding photography portfolio.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/generate-pages.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=20" }
+}

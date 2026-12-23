@@ -1,0 +1,61 @@
+# WEDDINGGAMA
+
+A responsive, editorial wedding photography portfolio for founder **Shomil Raj Banshi**. Built with HTML, CSS and modern JavaScript, with locally vendored **Swiper** and **PhotoSwipe** (both MIT). No npm install or framework is needed.
+
+## Run locally
+
+Requires Node.js 20 or newer. No `npm install` needed.
+
+```sh
+npm run dev
+```
+
+Open **http://localhost:3000**. Set `PORT` to use a different port. Run `npm test` for the functional and asset checks.
+
+Optional browser regression checks: with Python Playwright and Chromium installed and the local server running, run `python tests/browser-smoke.py`. This covers gallery filtering, keyboard navigation, focus restoration, the mobile menu, form validation, reduced motion, no-JavaScript content, and nine responsive widths. It does not send an inquiry.
+
+Run `python tests/collections-smoke.py` for the 3D room, real pointer dragging, mobile touch swiping, collection-page layouts, zoom, no-JavaScript fallbacks, and seven responsive widths on all seven pages.
+
+## Features
+
+- Full-screen photographic highlights with manual previous/next controls, keyboard navigation, and subtle crossfades. No autoplay.
+- A reference-led editorial direction: warm linen, olive, refined serif typography, monochrome image compositions, and generous space.
+- Responsive navigation with native accessible modal dialogs.
+- A dark **3D viewing room**: drag/swipe coverflow, chapter buttons, previous/next controls, keyboard navigation, and a flat collection-index alternative.
+- A collection archive and five real HTML collection pages: weddings, heritage, portraits, celebrations, and quiet moments.
+- All **14 unique photographs supplied in `LocalGallery/`**, curated into thematic edits. Responsive hero art direction uses portrait photographs on phones and wider frames on desktop.
+- An **editorial / contact-sheet** layout switch on every collection page, sticky gallery controls, a reading-progress indicator, and next-collection navigation.
+- Photo-category filtering and PhotoSwipe full-screen galleries with pinch/double-click zoom, arrow keys, swipe navigation, and Escape to close.
+- Founder introduction, process, and keyboard-accessible FAQ.
+- An inquiry form with native validation and an explicitly labeled **email-app handoff**. No form data is uploaded, stored or sent by the website itself.
+- Reduced-motion support, skip link, visible focus, local fonts, optimized local WebP imagery, and lazy-loaded below-the-fold photographs.
+
+## Business details
+
+- Company: **WEDDINGGAMA**
+- Founder: **Shomil Raj Banshi**
+- Phone: **9768768184**
+- Email: **weddinggamma@gmail.com** (the supplied email has two “m”s)
+- Instagram: **[@WEDDINGGAMA.NP](https://www.instagram.com/weddinggama.np/)**
+
+## Before publishing
+
+1. Review the final selection and confirm publication permissions for everyone pictured. All displayed photographs now come from the supplied **`LocalGallery/`** folder; no stock photographs are rendered. Originals remain untouched. See [CREDITS.md](CREDITS.md) for the source mapping.
+2. Review the draft brand copy and service approach. No client testimonials, years in business, pricing, or locations have been invented.
+3. Curate image dimensions, focal points, captions, collection order, and the homepage selection in **`portfolio-data.js`**, then run **`npm run build`**. This regenerates the homepage gallery and viewing room, `collections.html`, and the five collection pages. Do not manually edit the marked generated regions in `index.html`. Update the homepage’s hero slides, responsive preloads, and introductory photographs outside those markers directly. The manual hero controller is in `hero-highlights.js`.
+4. The form opens the visitor’s configured email application. To receive submissions directly on the site, connect a real form service or backend; never put an email-service secret in frontend code.
+5. Add your final site URL and absolute social-preview image URL to the metadata when your domain is known.
+
+## Preparing new photographs
+
+The deployed images are local WebP files in **`assets/portfolio/`**. To regenerate them from the supplied originals, run `python scripts/prepare-images.py` with Python and Pillow installed. This maintenance step is optional; the prepared files are already included. It produces full images up to 2400px and thumbnails up to 720 × 900px, normalizes orientation and color profiles, and omits EXIF/GPS metadata. Source filenames are mapped in `scripts/image-sources.json`.
+
+The two `d21184a1-…` JPEGs are identical; only one web copy is used, and both originals are preserved. The older sample images in the root of `assets/` are unused; their provenance is retained in `CREDITS.md`.
+
+## Deploy
+
+This is a static website. Deploy the root **`*.html`**, **`*.css`**, **`*.js`** files, **`assets/`**, **`CREDITS.md`**, and **`OPEN_SOURCE.md`** on any static host (Netlify, Cloudflare Pages, GitHub Pages, or similar). **Do not upload `LocalGallery/`**: the original JPEGs are not required at runtime. No build command is required for the included generated pages; optionally run `npm run build` after editing collection data. The publish directory is the project root. `server.mjs` is a local preview server, not required on a static host.
+
+Open-source choices, pinned versions, source URLs, and included licenses are documented in [OPEN_SOURCE.md](OPEN_SOURCE.md). Viewer libraries and fonts are local, so the running website needs no third-party CDN.
+
+Fonts are self-hosted and licensed under the SIL Open Font License. See the license files in `assets/`.
